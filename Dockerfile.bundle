@@ -1,0 +1,28 @@
+FROM python:3.12-slim
+
+WORKDIR /srv
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 TZ=Asia/Kolkata
+
+# App deps + postgres + redis + supervisord, all in one container
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        libgomp1 tzdata supervisor \
+        postgresql postgresql-contrib redis-server \
+    && ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY app ./app
+COPY scripts ./scripts
+
+# Data dirs: /var/lib/postgresql/data is meant to be mounted as an external volume at deploy time
+RUN mkdir -p /srv/models /srv/.cache /var/lib/postgresql/data /var/log/supervisor \
+    && chown -R postgres:postgres /var/lib/postgresql/data
+
+COPY deploy/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
+COPY deploy/entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+EXPOSE 8000
+ENTRYPOINT ["/entrypoint.sh"]

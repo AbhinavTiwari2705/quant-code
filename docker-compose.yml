@@ -1,0 +1,37 @@
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    env_file: .env
+    depends_on: [postgres, redis]
+    volumes:
+      - model-store:/srv/models
+      - cache-store:/srv/.cache
+
+  worker:
+    build: .
+    command: celery -A app.worker worker --beat --loglevel=info
+    env_file: .env
+    depends_on: [redis, postgres]
+    volumes:
+      - model-store:/srv/models
+      - cache-store:/srv/.cache
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: trader
+      POSTGRES_PASSWORD: trader
+      POSTGRES_DB: intraday
+    volumes: [pg-data:/var/lib/postgresql/data]
+    ports: ["5432:5432"]
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6380:6379"]  # host 6380 -> avoid clashing with a local redis-server already on 6379;
+                          # containers still reach it internally as redis:6379 either way
+
+volumes:
+  pg-data:
+  model-store:
+  cache-store:

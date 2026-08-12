@@ -1,0 +1,45 @@
+{
+  "best_model": "random_forest",
+  "scores": {
+    "logistic_regression": {
+      "roc_auc": 0.5252,
+      "f1": 0.0948,
+      "precision": 0.4526,
+      "recall": 0.0544,
+      "accuracy": 0.549
+    },
+    "random_forest": {
+      "roc_auc": 0.5363,
+      "f1": 0.2044,
+      "precision": 0.4668,
+      "recall": 0.1436,
+      "accuracy": 0.5513
+    },
+    "gradient_boosting": {
+      "roc_auc": 0.5329,
+      "f1": 0.3439,
+      "precision": 0.4765,
+      "recall": 0.2728,
+      "accuracy": 0.5426
+    }
+  },
+  "feature_importance": {
+    "atr_pct": 0.1497,
+    "bb_width": 0.1326,
+    "hour": 0.1296,
+    "adx": 0.1112,
+    "macd_hist_n": 0.0905,
+    "rsi14": 0.0727,
+    "dist_vwap_pct": 0.0669,
+    "ret_12": 0.0583,
+    "rel_volume": 0.0569,
+    "ret_3": 0.0449,
+    "ret_1": 0.0417,
+    "obv_slope_n": 0.0411,
+    "ema_stack_bull": 0.004
+  },
+  "trained_at": "2026-07-20T18:30:53.186579",
+  "version": "20260720_183053",
+  "n_samples": 74181,
+  "positive_rate": 0.4473
+}
